@@ -1,0 +1,28 @@
+# Build & release artifacts
+build/
+build-*/
+out/
+release/
+*.geode
+test_encoder_output.png
+
+# Local workspace / personal research folders
+impossible_level/
+notes/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# IDE & OS files
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db

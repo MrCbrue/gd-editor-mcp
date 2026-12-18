@@ -1,0 +1,100 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+    "id": "andrew.editor-mcp",
+    "name": "Editor MCP",
+    "version": "v1.0.0",
+    "developer": "Andrew",
+    "description": "Full-featured Model Context Protocol (MCP) & HTTP API server with sandboxed Lua 5.4 procedural scripting, batch editing, trigger chaining, prefab stamping, and viewport vision for Geometry Dash's level editor.",
+    "tags": [
+        "editor",
+        "utility",
+        "developer"
+    ],
+    "dependencies": {
+        "geode.node-ids": {
+            "version": ">=v1.23.0",
+            "importance": "recommended"
+        }
+    },
+    "settings": {
+        "server-title": {
+            "type": "title",
+            "name": "MCP & HTTP Server"
+        },
+        "server-enabled": {
+            "type": "bool",
+            "name": "Enable MCP Server",
+            "description": "Run the local HTTP/MCP JSON-RPC server on 127.0.0.1 while Geometry Dash is open.",
+            "default": true
+        },
+        "server-port": {
+            "type": "int",
+            "name": "Server Port",
+            "description": "Localhost TCP port for the MCP Streamable HTTP and REST API server (default 49220).",
+            "default": 49220,
+            "min": 1024,
+            "max": 65535
+        },
+        "auth-token": {
+            "type": "string",
+            "name": "Bearer Auth Token",
+            "description": "Optional secret token required in the Authorization: Bearer <token> header. Leave empty to allow any local client on 127.0.0.1.",
+            "default": ""
+        },
+        "safety-title": {
+            "type": "title",
+            "name": "Safety & Limits"
+        },
+        "read-only": {
+            "type": "bool",
+            "name": "Read-Only Mode",
+            "description": "When enabled, agents can inspect levels, capture screenshots, and analyze triggers, but all mutating operations are blocked.",
+            "default": false
+        },
+        "max-batch-objects": {
+            "type": "int",
+            "name": "Max Objects Per Batch / Script",
+            "description": "Safety limit for objects placed or mutated in a single tool call or Lua script execution.",
+            "default": 15000,
+            "min": 100,
+            "max": 100000
+        },
+        "script-max-instructions": {
+            "type": "int",
+            "name": "Lua Instruction Budget",
+            "description": "Maximum Lua VM instructions allowed per script execution before aborting to prevent freezing Geometry Dash.",
+            "default": 5000000,
+            "min": 50000,
+            "max": 50000000
+        },
+        "auto-undo": {
+            "type": "bool",
+            "name": "Record Undo Snapshots",
+            "description": "Push agent batch placements and deletions onto Geometry Dash's undo stack so Ctrl+Z cleanly reverts agent actions.",
+            "default": true
+        },
+        "ui-title": {
+            "type": "title",
+            "name": "Editor UI & Keybinds"
+        },
+        "show-editor-hud": {
+            "type": "bool",
+            "name": "Show Editor HUD Button",
+            "description": "Display a compact MCP status button in the Geometry Dash level editor.",
+            "default": true
+        },
+        "open-panel-keybind": {
+            "type": "keybind",
+            "name": "Open MCP Control Panel",
+            "description": "Keyboard shortcut to open the Editor MCP status, live activity log, and Lua script runner popup.",
+            "category": "editor",
+            "default": "Ctrl+Shift+M"
+        }
+    }
+}
